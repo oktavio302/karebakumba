@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Seleksi KKN-PPM UGM Kareba Kumba 2027</title>
+    
+    <!-- FAVICON (Square 1:1 fit contain agar tidak gepeng) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://wsrv.nl/?url=https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e&w=64&h=64&fit=contain&bg=transparent">
+    <link rel="shortcut icon" type="image/png" href="https://wsrv.nl/?url=https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e&w=64&h=64&fit=contain&bg=transparent">
+    <link rel="apple-touch-icon" href="https://wsrv.nl/?url=https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e&w=180&h=180&fit=contain&bg=transparent">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deep: '#031424',
+                            navy: '#0a2540',
+                            card: '#0d2f52',
+                            cyan: '#00e5ff',
+                            sky: '#38bdf8',
+                            gold: '#f59e0b',
+                            emerald: '#10b981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 25px rgba(0, 229, 255, 0.4)',
+                        'neon-gold': '0 0 25px rgba(245, 158, 11, 0.4)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.37)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url('https://wsrv.nl/?url=https://github.com/user-attachments/assets/4272d10f-99e5-469c-9615-e4312a2f9486&w=1920&output=webp&q=75');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            color: #f1f5f9;
+            transition: background-image 1.5s ease-in-out;
+        }
+
+        .heading-font {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .title-shadow {
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9), 0 0 20px rgba(3, 20, 36, 0.8);
+        }
+
+        .glass-panel {
+            background: rgba(6, 25, 45, 0.80);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(0, 229, 255, 0.25);
+        }
+
+        .glass-panel-glow {
+            background: rgba(6, 25, 45, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 229, 255, 0.25);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #031424;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0a2540;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00e5ff;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-brand-cyan selection:text-brand-deep">
+
+    <!-- TOP HEADER NAVBAR -->
+    <header class="w-full bg-[#041a2f]/90 backdrop-blur-md border-b border-brand-cyan/20 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- LOGO HEADER -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="resetPortal()">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-cyan-500 to-blue-700 p-0.5 shadow-neon-cyan flex items-center justify-center overflow-hidden">
+                    <div class="w-full h-full bg-brand-deep rounded-full flex items-center justify-center overflow-hidden p-1">
+                        <img src="https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e" alt="Logo Kareba Kumba" class="w-full h-full object-contain">
+                    </div>
+                </div>
+                <div>
+                    <h1 class="heading-font text-lg font-bold tracking-wide text-white leading-tight">
+                        KAREBA KUMBA
+                    </h1>
+                    <p class="text-[10px] tracking-widest text-brand-cyan uppercase font-semibold">KKN-PPM UGM 2027</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex flex-col items-center text-center">
+                <span id="headerBadge" class="text-xs uppercase font-extrabold tracking-wider text-brand-cyan bg-cyan-950/80 px-4 py-1.5 rounded-full border border-cyan-500/40 shadow-lg">
+                    PORTAL HASIL SELEKSI OPEN BIDDING TIM KKN-PPM UGM KAREBA KUMBA PERIODE II 2027
+                </span>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <button id="soundToggleBtn" onclick="toggleAudio()" title="Efek Suara Switched ON" class="p-2.5 rounded-xl bg-brand-navy border border-cyan-500/30 text-brand-cyan hover:bg-cyan-500/20 transition-all flex items-center space-x-2 text-xs font-medium">
+                    <i id="soundIcon" class="fa-solid fa-volume-high"></i>
+                    <span class="hidden sm:inline">Suara: ON</span>
+                </button>
+            </div>
+        </div>
+        
+        <div class="md:hidden bg-cyan-950/80 border-t border-cyan-500/20 py-1.5 px-4 text-center">
+            <p id="headerBadgeMobile" class="text-[11px] font-bold tracking-wide text-brand-cyan uppercase">
+                HITUNG MUNDUR PENGUMUMAN SELEKSI OPEN BIDDING 2027
+            </p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-8 sm:py-12 flex flex-col justify-center items-center">
+        
+        <!-- ==================== VIEW 1: COUNTDOWN (SEBELUM 19 NOV 2026 15:00:00) ==================== -->
+        <div id="countdownView" class="w-full flex flex-col justify-center items-center space-y-10 transition-all duration-500">
+            
+            <section class="w-full text-center space-y-4">
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-brand-deep/80 border border-brand-cyan/40 text-brand-cyan text-xs font-semibold backdrop-blur-md shadow-lg">
+                    <span class="w-2.5 h-2.5 rounded-full bg-brand-cyan animate-ping"></span>
+                    <span class="uppercase tracking-wider font-bold">Pengumuman Tahap Akhir</span>
+                </div>
+                
+                <h2 class="heading-font text-3xl sm:text-5xl font-extrabold tracking-tight text-white title-shadow flex items-center justify-center space-x-3 sm:space-x-4">
+                    <img src="https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e" alt="Logo Kareba Kumba" class="w-10 h-10 sm:w-14 sm:h-14 object-contain filter drop-shadow-md">
+                    <span>Portal <span class="text-brand-cyan">Kareba Kumba</span></span>
+                </h2>
+
+                <h3 class="heading-font text-xl sm:text-3xl font-extrabold text-slate-100 max-w-3xl mx-auto title-shadow leading-snug pt-2">
+                    Menuju Pengumuman Hasil Seleksi Open Bidding Tim KKN-PPM UGM Kareba Kumba Periode II 2027
+                </h3>
+
+                <p class="text-brand-gold text-sm sm:text-base font-semibold tracking-wide title-shadow flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-calendar-day"></i>
+                    <span>Kamis, 19 November 2026 • 15:00:00 WIB</span>
+                </p>
+            </section>
+
+            <section class="w-full max-w-2xl glass-panel-glow rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden transition-all duration-300">
+                <div class="absolute -top-24 -right-24 w-56 h-56 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -left-24 w-56 h-56 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-6 relative z-10">
+                    <div class="inline-flex items-center space-x-2 text-brand-cyan text-xs font-bold uppercase tracking-widest bg-cyan-950/80 px-4 py-1.5 rounded-full border border-cyan-500/30">
+                        <i class="fa-solid fa-stopwatch text-sm"></i>
+                        <span>HITUNG MUNDUR PEMBUKAAN PORTAL</span>
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-xl mx-auto pt-2">
+                        <div class="bg-[#051829]/95 border border-cyan-500/40 rounded-2xl p-4 sm:p-5 shadow-inner">
+                            <span id="cd-days" class="block heading-font text-3xl sm:text-5xl font-extrabold text-brand-cyan">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-1 block">Hari</span>
+                        </div>
+                        <div class="bg-[#051829]/95 border border-cyan-500/40 rounded-2xl p-4 sm:p-5 shadow-inner">
+                            <span id="cd-hours" class="block heading-font text-3xl sm:text-5xl font-extrabold text-brand-cyan">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-1 block">Jam</span>
+                        </div>
+                        <div class="bg-[#051829]/95 border border-cyan-500/40 rounded-2xl p-4 sm:p-5 shadow-inner">
+                            <span id="cd-minutes" class="block heading-font text-3xl sm:text-5xl font-extrabold text-brand-cyan">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-1 block">Menit</span>
+                        </div>
+                        <div class="bg-[#051829]/95 border border-amber-500/50 rounded-2xl p-4 sm:p-5 shadow-inner">
+                            <span id="cd-seconds" class="block heading-font text-3xl sm:text-5xl font-extrabold text-brand-gold">00</span>
+                            <span class="text-[10px] sm:text-xs text-slate-300 font-bold uppercase tracking-wider mt-1 block">Detik</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-cyan-500/20 text-slate-300 text-xs sm:text-sm font-medium leading-relaxed">
+                        <p>Portal hasil seleksi Open Bidding akan otomatis terbuka tanpa perlu mereset halaman saat hitung mundur berakhir.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="w-full max-w-2xl glass-panel rounded-3xl p-6 sm:p-8 text-center border border-cyan-500/20 shadow-xl">
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="text-left space-y-1">
+                        <h4 class="heading-font text-base font-bold text-white flex items-center space-x-2">
+                            <i class="fa-solid fa-headset text-brand-cyan"></i>
+                            <span>Butuh Bantuan / Pertanyaan?</span>
+                        </h4>
+                        <p class="text-slate-300 text-xs font-medium">Hubungi contact person panitia jika memiliki pertanyaan mengenai seleksi.</p>
+                    </div>
+                    <a href="https://wa.me/6285640458468?text=Halo%20Oktavio,%20saya%20ingin%20bertanya%20mengenai%20Seleksi%20Open%20Bidding%20KKN-PPM%20UGM%20Kareba%20Kumba." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-xs uppercase tracking-wider whitespace-nowrap shadow-neon-cyan transition-all flex items-center justify-center space-x-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span>Hubungi CP (Oktavio)</span>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ==================== VIEW 2: PORTAL PENGUMUMAN (OTOMATIS AKTIF TANGGAL 19 NOV 2026 15:00:00) ==================== -->
+        <div id="portalView" class="hidden w-full flex flex-col justify-start items-center space-y-12 transition-all duration-500">
+            
+            <section class="w-full text-center space-y-6">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-brand-deep/80 border border-brand-cyan/40 text-brand-cyan text-xs font-semibold backdrop-blur-md">
+                        <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+                        <span>Pengumuman Tahap Akhir Resmi Dibuka</span>
+                    </div>
+                    
+                    <h2 class="heading-font text-3xl sm:text-5xl font-extrabold tracking-tight text-white title-shadow flex items-center justify-center space-x-3 sm:space-x-4">
+                        <img src="https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e" alt="Logo Kareba Kumba" class="w-10 h-10 sm:w-14 sm:h-14 object-contain filter drop-shadow-md">
+                        <span>Portal <span class="text-brand-cyan">Kareba Kumba</span></span>
+                    </h2>
+
+                    <p class="text-slate-100 text-sm sm:text-base max-w-2xl mx-auto font-medium title-shadow">
+                        Masukkan Nomor Registrasi Tim untuk melihat hasil seleksi
+                    </p>
+                </div>
+
+                <div class="w-full max-w-xl mx-auto glass-panel-glow rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden transition-all duration-300">
+                    <div class="absolute -top-24 -right-24 w-48 h-48 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    
+                    <form id="searchForm" onsubmit="handleSearch(event)" class="space-y-5">
+                        <div class="text-left space-y-2">
+                            <label for="searchInput" class="block text-xs uppercase font-bold tracking-widest text-slate-200">
+                                Kode Registrasi Tim
+                            </label>
+                            <div class="relative flex items-center">
+                                <span class="absolute left-4 text-slate-400">
+                                    <i class="fa-solid fa-key text-brand-cyan"></i>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="searchInput" 
+                                    placeholder="CONTOH: KB-2027-XXX" 
+                                    required
+                                    autocomplete="off"
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-[#061e36]/90 border border-brand-cyan/40 text-white placeholder-slate-400 focus:outline-none focus:border-brand-cyan focus:ring-2 focus:ring-brand-cyan/50 text-sm font-medium tracking-wide transition-all uppercase"
+                                >
+                                <button type="button" onclick="clearSearch()" id="clearBtn" class="hidden absolute right-4 text-slate-400 hover:text-white">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            id="submitBtn"
+                            class="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-extrabold text-sm uppercase tracking-wider shadow-neon-cyan transform active:scale-[0.99] transition-all duration-200 flex items-center justify-center space-x-2"
+                        >
+                            <span>Cek Hasil Seleksi</span>
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- LOADING STATE ANIMATION -->
+            <div id="loadingState" class="hidden w-full max-w-xl py-12 flex flex-col items-center justify-center space-y-4">
+                <div class="relative w-16 h-16 flex items-center justify-center">
+                    <div class="w-16 h-16 rounded-full border-4 border-cyan-500/20 border-t-brand-cyan animate-spin absolute inset-0"></div>
+                    <img src="https://github.com/user-attachments/assets/37baf15b-c598-4d09-8a8d-c0521e44c63e" alt="Loading" class="w-8 h-8 object-contain">
+                </div>
+                <p class="text-sm font-semibold text-brand-cyan animate-pulse title-shadow">Memeriksa Basis Data Seleksi Tim...</p>
+            </div>
+
+            <!-- SELECTION RESULT SECTION -->
+            <section id="resultContainer" class="hidden w-full max-w-3xl transition-all duration-500">
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="w-full bg-[#020e1a]/95 border-t border-brand-cyan/20 py-8 px-4 text-slate-300 text-xs">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                <a href="https://instagram.com/karebakumba" target="_blank" class="flex items-center space-x-1.5 hover:text-brand-cyan transition-colors">
+                    <i class="fa-brands fa-instagram text-brand-cyan"></i>
+                    <span>@karebakumba</span>
+                </a>
+                <span class="text-slate-600">•</span>
+                <a href="mailto:karebakumba@gmail.com" class="flex items-center space-x-1.5 hover:text-brand-cyan transition-colors">
+                    <i class="fa-regular fa-envelope text-brand-cyan"></i>
+                    <span>karebakumba@gmail.com</span>
+                </a>
+                <span class="text-slate-600">•</span>
+                <a href="https://tiktok.com/@karebakumba" target="_blank" class="flex items-center space-x-1.5 hover:text-brand-cyan transition-colors">
+                    <i class="fa-brands fa-tiktok text-brand-cyan"></i>
+                    <span>@karebakumba</span>
+                </a>
+            </div>
+
+            <div class="text-center md:text-right text-slate-400 font-medium">
+                © 2026 KKN-PPM UGM Kareba Kumba. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // ==================== ROTASI 9 BACKGROUND WEBP ====================
+        const bgImages = [
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/4272d10f-99e5-469c-9615-e4312a2f9486&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/d128e24c-ce4a-44c0-b649-23f49d0d761c&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/8d4cb1ff-8cf9-4795-96a9-0aecf00c1fb7&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/83068c66-6c01-40b6-8b2d-fed4e625cf6f&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/16c3c399-dfba-4487-9966-3287f541c139&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/ba78ed21-6ceb-4292-8023-8779bc7d1b1a&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/8434e0b3-33fc-4554-bc3d-8d39aee4ac27&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/87f1e49d-17f9-44c1-995b-ccb2b3ae2393&w=1920&output=webp&q=75',
+            'https://wsrv.nl/?url=https://github.com/user-attachments/assets/79113528-d8e0-414e-a0af-8ec440406728&w=1920&output=webp&q=75'
+        ];
+        let currentBgIndex = 0;
+
+        function preloadNextImage() {
+            const nextIndex = (currentBgIndex + 1) % bgImages.length;
+            const img = new Image();
+            img.src = bgImages[nextIndex];
+        }
+
+        function rotateBackground() {
+            currentBgIndex = (currentBgIndex + 1) % bgImages.length;
+            document.body.style.backgroundImage = `url('${bgImages[currentBgIndex]}')`;
+            preloadNextImage();
+        }
+
+        preloadNextImage();
+        setInterval(rotateBackground, 10000);
+
+        // ==================== EFEK SUARA (WEB AUDIO API) ====================
+        let audioEnabled = true;
+
+        function playChimeSound(isSuccess = true) {
+            if (!audioEnabled) return;
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+
+                if (isSuccess) {
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.value = freq;
+                        
+                        gain.gain.setValueAtTime(0, ctx.currentTime);
+                        gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 0.05 + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.2);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+
+                        osc.start(ctx.currentTime + idx * 0.08);
+                        osc.stop(ctx.currentTime + 1.5);
+                    });
+                } else {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(350, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + 0.4);
+
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.5);
+                }
+            } catch (e) {
+                console.log("Audio play error:", e);
+            }
+        }
+
+        function toggleAudio() {
+            audioEnabled = !audioEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            if (audioEnabled) {
+                btn.classList.replace('text-slate-400', 'text-brand-cyan');
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i><span class="hidden sm:inline">Suara: ON</span>`;
+            } else {
+                btn.classList.replace('text-brand-cyan', 'text-slate-400');
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i><span class="hidden sm:inline">Suara: OFF</span>`;
+            }
+        }
+
+        // ==================== LOGIKA AUTO-SWITCH VIEW & COUNTDOWN ====================
+        // Target: 19 November 2026, 15:00:00 WIB (GMT+0700)
+        const TARGET_TIMESTAMP = new Date('Nov 19, 2026 15:00:00 GMT+0700').getTime();
+        let hasTransitioned = false;
+
+        function updateCountdownAndCheckView() {
+            const now = new Date().getTime();
+            const diff = TARGET_TIMESTAMP - now;
+
+            const countdownView = document.getElementById('countdownView');
+            const portalView = document.getElementById('portalView');
+            const headerBadge = document.getElementById('headerBadge');
+            const headerBadgeMobile = document.getElementById('headerBadgeMobile');
+
+            if (diff > 0) {
+                // Tampilan Countdown aktif
+                countdownView.classList.remove('hidden');
+                portalView.classList.add('hidden');
+                
+                const textHeader = "PORTAL HASIL SELEKSI OPEN BIDDING TIM KKN-PPM UGM KAREBA KUMBA PERIODE II 2027";
+                if (headerBadge) headerBadge.innerText = textHeader;
+                if (headerBadgeMobile) headerBadgeMobile.innerText = textHeader;
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').innerText = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').innerText = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
+            } else {
+                // Tampilan Portal Pengumuman otomatis terbuka saat waktu tiba!
+                if (!hasTransitioned) {
+                    hasTransitioned = true;
+                    if (typeof triggerConfetti === 'function') triggerConfetti();
+                    playChimeSound(true);
+                }
+
+                countdownView.classList.add('hidden');
+                portalView.classList.remove('hidden');
+
+                const textHeader = "PORTAL HASIL SELEKSI OPEN BIDDING TIM KKN-PPM UGM KAREBA KUMBA PERIODE II 2027";
+                if (headerBadge) headerBadge.innerText = textHeader;
+                if (headerBadgeMobile) headerBadgeMobile.innerText = textHeader;
+            }
+        }
+
+        // ==================== DATABASE TIM TERENKRIPSI (AES-256-GCM + PBKDF2) ====================
+        // Data nama tim, kode registrasi, status kelulusan, dan link SK dienkripsi dengan AES-256-GCM.
+        // Tidak dapat dibaca lewat Inspect Element / View Source tanpa memasukkan Kode Registrasi yang sah.
+        const ENCRYPTED_DATABASE = [
+          {
+                    "s": "jQMXWZBcOjEq7e3uBfhfFw==",
+                    "i": "B/4rrEcL/VN7AIgR",
+                    "d": "+Aur5BoW7/rHKzXVrqOgkraRWFgz14BRQgbEUlHyegnW0LcI+yRLVxvQq9eD2ql7pGIGo7U4Pr7PpT7x0/M5Vn4GPjdLMqq/Zzd1zmiaWY8ZRR9k7uXQZTJoXC5De7hWBHxeAdau6MgQLVPE+T5kYgLVczfWuKCx7wm6LMxl4wMi"
+          },
+          {
+                    "s": "2LlZwUGX1pBugNooDhMpKQ==",
+                    "i": "o575c4kbBq1mrmud",
+                    "d": "MHoHfl30Qy925QWc3uhTMpxO6K1CB17cuGNQXOLNNf5aD/SoTCLZh9amkBzTKiDtYURIYLuA5cFpqmrJwYlwjzDV3yyIqS46t6daTvWYZlA0XoGirUJ4vzKcEAjXxlNf54BeIgnY65wDO8wuaemMZ97q+cFaMIF2EHjjKQ=="
+          },
+          {
+                    "s": "IY0MLIGhzTMz7tt61QjNUQ==",
+                    "i": "e+c7hso+q6X6IW5n",
+                    "d": "4oRR4hyPKniVW1DRQxxGLdMZdjbTOy0sxql+ENzfK3IXv4DLwKwAG0Lol8iYT1gte4FXYnidq5R1OQ6jZW7cwg2XG5wxY9G6H/f3NEbjiocQQPzYGqg+4bJo47OUGv1spd6n759Az6b3iwGDVFxWTg2Iksc7uD3oH4Ji2Qe5"
+          },
+          {
+                    "s": "eA+MXXxzfL4ZSCPcDbzv0A==",
+                    "i": "RfaP2KGm6fX/AONi",
+                    "d": "sTlRxh0jh2BvJIrwgIvGXv6xOhpax0hVLvjmdQtCoQuYnsIatC2+lS852xIRVFMp/y0OEftCTwPsPoxDv7joWmMx4iFABBh7DF1tr1ltL2hxTmQmOMdMLVZjqkA+gt5NkSbRlXAKxSoy7o/nclDhFTlqk7kLB7PwWTFYSyg1Xw=="
+          },
+          {
+                    "s": "oYD6nZ1nhClTloAOMD7Y+A==",
+                    "i": "YYE2ksI7/C/WGi+l",
+                    "d": "Dgm5cvHC4CDI/+5MFYroVtRInPUjPRizRAtKFdOp4Hn6yJfshG+C/oWs6MQqeYeoLTtEs3FuuqPeStLb7HeMZ51ZX1fJfZ/0MSjGOZLozcl/oJ41j7LEdphDHn/17WLVSs+4NK50/RTpVI5Ej1483zUGz0DHOIY14j5b"
+          }
+];
+
+        function base64ToBytes(b64) {
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return bytes;
+        }
+
+        function bytesToBase64(bytes) {
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        async function deriveAesKey(passcode, saltBytes) {
+            const enc = new TextEncoder();
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw',
+                enc.encode(passcode),
+                { name: 'PBKDF2' },
+                false,
+                ['deriveKey']
+            );
+            return crypto.subtle.deriveKey(
+                {
+                    name: 'PBKDF2',
+                    salt: saltBytes,
+                    iterations: 120000,
+                    hash: 'SHA-256'
+                },
+                keyMaterial,
+                { name: 'AES-GCM', length: 256 },
+                false,
+                ['encrypt', 'decrypt']
+            );
+        }
+
+        async function unlockTeamRecord(code) {
+            const dec = new TextDecoder();
+            for (const record of ENCRYPTED_DATABASE) {
+                try {
+                    const salt = base64ToBytes(record.s);
+                    const iv = base64ToBytes(record.i);
+                    const ciphertext = base64ToBytes(record.d);
+                    const key = await deriveAesKey(code, salt);
+                    const decryptedBuffer = await crypto.subtle.decrypt(
+                        { name: 'AES-GCM', iv: iv },
+                        key,
+                        ciphertext
+                    );
+                    return JSON.parse(dec.decode(decryptedBuffer));
+                } catch (err) {
+                    // Kode tidak cocok untuk entri ini, lanjut ke entri berikutnya
+                }
+            }
+            return null;
+        }
+
+        // Helper untuk admin jika suatu saat perlu membuat entri terenkripsi baru lewat Console
+        async function createEncryptedRecord(code, name, status, skUrl) {
+            const normalized = code.replace(/\s+/g, '').toUpperCase();
+            const salt = crypto.getRandomValues(new Uint8Array(16));
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const key = await deriveAesKey(normalized, salt);
+            const payload = JSON.stringify({ name: name.toUpperCase(), id: normalized, status: status.toUpperCase(), sk: skUrl });
+            const encryptedBuffer = await crypto.subtle.encrypt(
+                { name: 'AES-GCM', iv: iv },
+                key,
+                new TextEncoder().encode(payload)
+            );
+            const result = {
+                s: bytesToBase64(salt),
+                i: bytesToBase64(iv),
+                d: bytesToBase64(new Uint8Array(encryptedBuffer))
+            };
+            console.log(JSON.stringify(result, null, 2));
+            return result;
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearBtn').classList.add('hidden');
+            document.getElementById('resultContainer').classList.add('hidden');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const clearBtn = document.getElementById('clearBtn');
+            if (e.target.value.trim() !== '') {
+                clearBtn.classList.remove('hidden');
+            } else {
+                clearBtn.classList.add('hidden');
+            }
+        });
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                const count = 200;
+                const defaults = { origin: { y: 0.6 } };
+
+                function fire(particleRatio, opts) {
+                    confetti(Object.assign({}, defaults, opts, {
+                        particleCount: Math.floor(count * particleRatio)
+                    }));
+                }
+
+                fire(0.25, { spread: 26, startVelocity: 55, colors: ['#00e5ff', '#38bdf8', '#ffffff'] });
+                fire(0.2, { spread: 60, colors: ['#f59e0b', '#10b981'] });
+                fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+                fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, colors: ['#00e5ff', '#ffffff'] });
+            }
+        }
+
+        async function handleSearch(e) {
+            e.preventDefault();
+            const rawQuery = document.getElementById('searchInput').value.trim();
+            if (!rawQuery) return;
+
+            const queryKey = rawQuery.replace(/\s+/g, '').toUpperCase();
+            const loadingState = document.getElementById('loadingState');
+            const resultContainer = document.getElementById('resultContainer');
+
+            resultContainer.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+
+            const [matchedData] = await Promise.all([
+                unlockTeamRecord(queryKey),
+                new Promise(resolve => setTimeout(resolve, 500))
+            ]);
+
+            loadingState.classList.add('hidden');
+
+            let data;
+            if (matchedData) {
+                data = matchedData;
+            } else {
+                data = {
+                    status: "NOT_FOUND",
+                    message: "Mohon Maaf! Kode Registrasi tidak ditemukan. Silakan periksa kembali Kode Registrasi yang diberikan panitia."
+                };
+            }
+
+            renderResultCard(data);
+            resultContainer.classList.remove('hidden');
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function renderResultCard(data) {
+            const container = document.getElementById('resultContainer');
+
+            if (data.status === "PASSED" || data.status === "LOLOS") {
+                playChimeSound(true);
+                triggerConfetti();
+
+                const waMessage = encodeURIComponent(`Halo Oktavio, saya perwakilan dari Tim ${data.name} (Kode: ${data.id}) ingin melakukan konfirmasi kelulusan Seleksi Open Bidding Tim KKN-PPM UGM Kareba Kumba Periode II 2027.`);
+                const waUrl = `https://wa.me/6285640458468?text=${waMessage}`;
+
+                container.innerHTML = `
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-10 border-2 border-emerald-400/60 shadow-[0_0_30px_rgba(16,185,129,0.3)] relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                        <div class="absolute bottom-0 left-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-emerald-500/20 pb-6">
+                            <div class="space-y-1">
+                                <span class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-check text-sm"></i>
+                                    <span>STATUS: DITERIMA / LOLOS SELEKSI AKHIR</span>
+                                </span>
+                                <h3 class="heading-font text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                                    ${data.name}
+                                </h3>
+                                <p class="text-xs text-slate-400 font-mono">Kode Registrasi: ${data.id}</p>
+                            </div>
+                        </div>
+
+                        <div class="my-6 bg-emerald-950/50 border border-emerald-500/40 p-5 rounded-2xl space-y-3">
+                            <p class="text-sm sm:text-base font-medium text-emerald-100 leading-relaxed">
+                                ✨ <strong>Selamat! Tim <span class="text-emerald-300 font-extrabold">${data.name}</span> dinyatakan LOLOS SELEKSI AKHIR</strong>, silahkan untuk segera melakukan konfirmasi melalui CP: <strong class="text-white font-bold">085640458468 (Oktavio)</strong> maksimal 2x24 jam.
+                            </p>
+                        </div>
+
+                        <div class="pt-2 flex flex-col gap-3">
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm uppercase tracking-wider flex items-center justify-center space-x-3 transition-all shadow-[0_0_20px_rgba(16,185,129,0.4)] transform active:scale-[0.99]">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                                <span>Konfirmasi via WhatsApp (CP: Oktavio)</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="${data.sk}" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-brand-navy/90 hover:bg-cyan-950 text-brand-cyan font-extrabold text-sm uppercase tracking-wider flex items-center justify-center space-x-3 transition-all border border-brand-cyan/50 shadow-neon-cyan transform active:scale-[0.99]">
+                                <i class="fa-solid fa-file-pdf text-xl text-rose-400"></i>
+                                <span>Lihat Surat Keputusan (SK) / Transparansi Nilai (PDF)</span>
+                                <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                            </a>
+                            <button onclick="resetPortal()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all border border-slate-700">
+                                KEMBALI KE LAMAN PENCARIAN
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else if (data.status === "FAILED" || data.status === "TIDAK_DITERIMA") {
+                playChimeSound(false);
+
+                container.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-6 sm:p-10 border-2 border-rose-500/50 shadow-[0_0_25px_rgba(244,63,94,0.25)] relative overflow-hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-rose-500/20 pb-6">
+                            <div class="space-y-1">
+                                <span class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-400 text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-circle-xmark text-sm"></i>
+                                    <span>STATUS: TIDAK DITERIMA</span>
+                                </span>
+                                <h3 class="heading-font text-2xl sm:text-3xl font-extrabold text-white mt-2">
+                                    ${data.name}
+                                </h3>
+                                <p class="text-xs text-slate-400 font-mono">Kode Registrasi: ${data.id}</p>
+                            </div>
+                        </div>
+
+                        <div class="my-6 bg-rose-950/40 border border-rose-500/30 p-5 rounded-2xl space-y-3">
+                            <p class="text-sm sm:text-base font-medium text-rose-100 leading-relaxed">
+                                Mohon Maaf! Tim <strong class="text-white">${data.name}</strong> dinyatakan <strong class="text-rose-400">TIDAK LOLOS SELEKSI AKHIR</strong>, terima kasih atas partisipasi dan usaha Tim ${data.name} dalam rangkaian Seleksi Open Bidding Tim KKN-PPM UGM Kareba Kumba Periode II 2027.
+                            </p>
+                        </div>
+
+                        <div class="pt-2 flex flex-col gap-3">
+                            <a href="${data.sk}" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-2xl bg-brand-navy/90 hover:bg-cyan-950 text-brand-cyan font-extrabold text-sm uppercase tracking-wider flex items-center justify-center space-x-3 transition-all border border-brand-cyan/50 shadow-neon-cyan transform active:scale-[0.99]">
+                                <i class="fa-solid fa-file-pdf text-xl text-rose-400"></i>
+                                <span>Lihat Surat Keputusan (SK) / Transparansi Nilai (PDF)</span>
+                                <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                            </a>
+                            <button onclick="resetPortal()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all border border-slate-700">
+                                KEMBALI KE LAMAN PENCARIAN
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                playChimeSound(false);
+
+                container.innerHTML = `
+                    <div class="glass-panel rounded-3xl p-6 sm:p-10 border-2 border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.25)] relative overflow-hidden">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-6">
+                            <div class="space-y-1">
+                                <span class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                                    <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+                                    <span>DATA TIDAK DITEMUKAN</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="my-6 bg-amber-950/40 border border-amber-500/30 p-5 rounded-2xl space-y-3">
+                            <p class="text-sm sm:text-base font-medium text-amber-100 leading-relaxed">
+                                ${data.message}
+                            </p>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button onclick="resetPortal()" class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs uppercase tracking-wider transition-all border border-slate-700">
+                                KEMBALI KE LAMAN PENCARIAN
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function resetPortal() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearBtn').classList.add('hidden');
+            document.getElementById('resultContainer').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            updateCountdownAndCheckView();
+            setInterval(updateCountdownAndCheckView, 1000);
+        };
+    </script>
+</body>
+</html>
