@@ -5,50 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Seleksi KKN-PPM UGM Kareba Kumba 2027</title>
     
-    <!-- FAVICON (Auto-pad 1:1 Square agar proporsional / tidak gepeng di tab browser) -->
-    <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="logobesar.png">
-    <link id="favicon-shortcut" rel="shortcut icon" type="image/png" href="logobesar.png">
-    <link id="favicon-apple" rel="apple-touch-icon" href="logobesar.png">
-    <script>
-        (function() {
-            const img = new Image();
-            img.src = 'logobesar.png';
-            img.onload = function() {
-                if (!img.naturalWidth || !img.naturalHeight) return;
-                const size = 128;
-                const canvas = document.createElement('canvas');
-                canvas.width = size;
-                canvas.height = size;
-                const ctx = canvas.getContext('2d');
-                ctx.clearRect(0, 0, size, size);
-                ctx.imageSmoothingEnabled = true;
-                ctx.imageSmoothingQuality = 'high';
+    <!-- FAVICON (Static 1:1 Square PNG agar anti-gepeng di Safari, Chrome, & Mobile) -->
+    <link rel="icon" type="image/png" sizes="256x256" href="favicon.png?v=2">
+    <link rel="shortcut icon" type="image/png" href="favicon.png?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png?v=2">
 
-                const scale = Math.min(size / img.naturalWidth, size / img.naturalHeight);
-                const drawW = img.naturalWidth * scale;
-                const drawH = img.naturalHeight * scale;
-                const offsetX = (size - drawW) / 2;
-                const offsetY = (size - drawH) / 2;
-
-                ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
-                const squareDataUrl = canvas.toDataURL('image/png');
-
-                document.querySelectorAll('link[rel*="icon"]').forEach(el => el.remove());
-
-                const icons = [
-                    { rel: 'icon', type: 'image/png', sizes: '128x128', href: squareDataUrl },
-                    { rel: 'shortcut icon', type: 'image/png', href: squareDataUrl },
-                    { rel: 'apple-touch-icon', href: squareDataUrl }
-                ];
-                icons.forEach(cfg => {
-                    const link = document.createElement('link');
-                    Object.keys(cfg).forEach(k => link.setAttribute(k, cfg[k]));
-                    document.head.appendChild(link);
-                });
-            };
-        })();
-    </script>
-    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -328,7 +289,7 @@
                     <div class="w-16 h-16 rounded-full border-4 border-cyan-500/20 border-t-brand-cyan animate-spin absolute inset-0"></div>
                     <img src="logobesar.png" alt="Loading" class="w-8 h-8 object-contain">
                 </div>
-                <p class="text-sm font-semibold text-brand-cyan animate-pulse title-shadow">Memeriksa Basis Data Seleksi Tim...</p>
+                <p class="text-sm font-semibold text-brand-cyan animate-pulse title-shadow">Memverifikasi Kode ke Server Seleksi...</p>
             </div>
 
             <!-- SELECTION RESULT SECTION -->
@@ -456,13 +417,27 @@
             }
         }
 
-        // ==================== LOGIKA AUTO-SWITCH VIEW & COUNTDOWN ====================
-        // Target: 19 November 2026, 15:00:00 WIB (GMT+0700)
-        const TARGET_TIMESTAMP = new Date('Nov 19, 2026 15:00:00 GMT+0700').getTime();
+        // ==================== LOGIKA AUTO-SWITCH VIEW & SERVER-SYNCED COUNTDOWN ====================
+        const TARGET_TIMESTAMP = new Date('2026-11-19T15:00:00+07:00').getTime();
+        let serverTimeOffset = 0;
         let hasTransitioned = false;
 
+        async function syncServerClock() {
+            try {
+                const res = await fetch('/api/cek?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const info = await res.json();
+                    if (typeof info.serverNow === 'number') {
+                        serverTimeOffset = info.serverNow - Date.now();
+                    }
+                }
+            } catch (err) {
+                // Gunakan waktu lokal jika jaringan sedang lambat; verifikasi utama tetap dikunci di server
+            }
+        }
+
         function updateCountdownAndCheckView() {
-            const now = new Date().getTime();
+            const now = Date.now() + serverTimeOffset;
             const diff = TARGET_TIMESTAMP - now;
 
             const countdownView = document.getElementById('countdownView');
@@ -471,7 +446,6 @@
             const headerBadgeMobile = document.getElementById('headerBadgeMobile');
 
             if (diff > 0) {
-                // Tampilan Countdown aktif
                 countdownView.classList.remove('hidden');
                 portalView.classList.add('hidden');
                 
@@ -489,7 +463,6 @@
                 document.getElementById('cd-minutes').innerText = String(minutes).padStart(2, '0');
                 document.getElementById('cd-seconds').innerText = String(seconds).padStart(2, '0');
             } else {
-                // Tampilan Portal Pengumuman otomatis terbuka saat waktu tiba!
                 if (!hasTransitioned) {
                     hasTransitioned = true;
                     if (typeof triggerConfetti === 'function') triggerConfetti();
@@ -503,115 +476,6 @@
                 if (headerBadge) headerBadge.innerText = textHeader;
                 if (headerBadgeMobile) headerBadgeMobile.innerText = textHeader;
             }
-        }
-
-        // ==================== DATABASE TIM TERENKRIPSI (AES-256-GCM + PBKDF2) ====================
-        // Data nama tim, kode registrasi, status kelulusan, dan link SK dienkripsi dengan AES-256-GCM.
-        // Tidak dapat dibaca lewat Inspect Element / View Source tanpa memasukkan Kode Registrasi yang sah.
-        const ENCRYPTED_DATABASE = [
-          {
-                    "s": "jQMXWZBcOjEq7e3uBfhfFw==",
-                    "i": "B/4rrEcL/VN7AIgR",
-                    "d": "+Aur5BoW7/rHKzXVrqOgkraRWFgz14BRQgbEUlHyegnW0LcI+yRLVxvQq9eD2ql7pGIGo7U4Pr7PpT7x0/M5Vn4GPjdLMqq/Zzd1zmiaWY8ZRR9k7uXQZTJoXC5De7hWBHxeAdau6MgQLVPE+T5kYgLVczfWuKCx7wm6LMxl4wMi"
-          },
-          {
-                    "s": "2LlZwUGX1pBugNooDhMpKQ==",
-                    "i": "o575c4kbBq1mrmud",
-                    "d": "MHoHfl30Qy925QWc3uhTMpxO6K1CB17cuGNQXOLNNf5aD/SoTCLZh9amkBzTKiDtYURIYLuA5cFpqmrJwYlwjzDV3yyIqS46t6daTvWYZlA0XoGirUJ4vzKcEAjXxlNf54BeIgnY65wDO8wuaemMZ97q+cFaMIF2EHjjKQ=="
-          },
-          {
-                    "s": "IY0MLIGhzTMz7tt61QjNUQ==",
-                    "i": "e+c7hso+q6X6IW5n",
-                    "d": "4oRR4hyPKniVW1DRQxxGLdMZdjbTOy0sxql+ENzfK3IXv4DLwKwAG0Lol8iYT1gte4FXYnidq5R1OQ6jZW7cwg2XG5wxY9G6H/f3NEbjiocQQPzYGqg+4bJo47OUGv1spd6n759Az6b3iwGDVFxWTg2Iksc7uD3oH4Ji2Qe5"
-          },
-          {
-                    "s": "eA+MXXxzfL4ZSCPcDbzv0A==",
-                    "i": "RfaP2KGm6fX/AONi",
-                    "d": "sTlRxh0jh2BvJIrwgIvGXv6xOhpax0hVLvjmdQtCoQuYnsIatC2+lS852xIRVFMp/y0OEftCTwPsPoxDv7joWmMx4iFABBh7DF1tr1ltL2hxTmQmOMdMLVZjqkA+gt5NkSbRlXAKxSoy7o/nclDhFTlqk7kLB7PwWTFYSyg1Xw=="
-          },
-          {
-                    "s": "oYD6nZ1nhClTloAOMD7Y+A==",
-                    "i": "YYE2ksI7/C/WGi+l",
-                    "d": "Dgm5cvHC4CDI/+5MFYroVtRInPUjPRizRAtKFdOp4Hn6yJfshG+C/oWs6MQqeYeoLTtEs3FuuqPeStLb7HeMZ51ZX1fJfZ/0MSjGOZLozcl/oJ41j7LEdphDHn/17WLVSs+4NK50/RTpVI5Ej1483zUGz0DHOIY14j5b"
-          }
-];
-
-        function base64ToBytes(b64) {
-            const bin = atob(b64);
-            const bytes = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-            return bytes;
-        }
-
-        function bytesToBase64(bytes) {
-            let bin = '';
-            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-            return btoa(bin);
-        }
-
-        async function deriveAesKey(passcode, saltBytes) {
-            const enc = new TextEncoder();
-            const keyMaterial = await crypto.subtle.importKey(
-                'raw',
-                enc.encode(passcode),
-                { name: 'PBKDF2' },
-                false,
-                ['deriveKey']
-            );
-            return crypto.subtle.deriveKey(
-                {
-                    name: 'PBKDF2',
-                    salt: saltBytes,
-                    iterations: 120000,
-                    hash: 'SHA-256'
-                },
-                keyMaterial,
-                { name: 'AES-GCM', length: 256 },
-                false,
-                ['encrypt', 'decrypt']
-            );
-        }
-
-        async function unlockTeamRecord(code) {
-            const dec = new TextDecoder();
-            for (const record of ENCRYPTED_DATABASE) {
-                try {
-                    const salt = base64ToBytes(record.s);
-                    const iv = base64ToBytes(record.i);
-                    const ciphertext = base64ToBytes(record.d);
-                    const key = await deriveAesKey(code, salt);
-                    const decryptedBuffer = await crypto.subtle.decrypt(
-                        { name: 'AES-GCM', iv: iv },
-                        key,
-                        ciphertext
-                    );
-                    return JSON.parse(dec.decode(decryptedBuffer));
-                } catch (err) {
-                    // Kode tidak cocok untuk entri ini, lanjut ke entri berikutnya
-                }
-            }
-            return null;
-        }
-
-        // Helper untuk admin jika suatu saat perlu membuat entri terenkripsi baru lewat Console
-        async function createEncryptedRecord(code, name, status, skUrl) {
-            const normalized = code.replace(/\s+/g, '').toUpperCase();
-            const salt = crypto.getRandomValues(new Uint8Array(16));
-            const iv = crypto.getRandomValues(new Uint8Array(12));
-            const key = await deriveAesKey(normalized, salt);
-            const payload = JSON.stringify({ name: name.toUpperCase(), id: normalized, status: status.toUpperCase(), sk: skUrl });
-            const encryptedBuffer = await crypto.subtle.encrypt(
-                { name: 'AES-GCM', iv: iv },
-                key,
-                new TextEncoder().encode(payload)
-            );
-            const result = {
-                s: bytesToBase64(salt),
-                i: bytesToBase64(iv),
-                d: bytesToBase64(new Uint8Array(encryptedBuffer))
-            };
-            console.log(JSON.stringify(result, null, 2));
-            return result;
         }
 
         function clearSearch() {
@@ -659,23 +523,37 @@
             resultContainer.classList.add('hidden');
             loadingState.classList.remove('hidden');
 
-            const [matchedData] = await Promise.all([
-                unlockTeamRecord(queryKey),
-                new Promise(resolve => setTimeout(resolve, 500))
-            ]);
-
-            loadingState.classList.add('hidden');
-
             let data;
-            if (matchedData) {
-                data = matchedData;
-            } else {
+            try {
+                const response = await fetch('/api/cek', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code: queryKey })
+                });
+
+                const payload = await response.json();
+
+                if (response.status === 403 || payload.status === 'LOCKED') {
+                    data = {
+                        status: 'LOCKED',
+                        message: payload.message || 'Portal pengumuman belum dibuka. Hasil seleksi baru dapat diakses pada Kamis, 19 November 2026 pukul 15:00:00 WIB.'
+                    };
+                } else if (payload.status === 'OK' && payload.record) {
+                    data = payload.record;
+                } else {
+                    data = {
+                        status: 'NOT_FOUND',
+                        message: payload.message || 'Mohon Maaf! Kode Registrasi tidak ditemukan. Silakan periksa kembali Kode Registrasi yang diberikan panitia.'
+                    };
+                }
+            } catch (err) {
                 data = {
-                    status: "NOT_FOUND",
-                    message: "Mohon Maaf! Kode Registrasi tidak ditemukan. Silakan periksa kembali Kode Registrasi yang diberikan panitia."
+                    status: 'NOT_FOUND',
+                    message: 'Gagal terhubung ke server seleksi. Silakan periksa koneksi internet kamu dan coba lagi.'
                 };
             }
 
+            loadingState.classList.add('hidden');
             renderResultCard(data);
             resultContainer.classList.remove('hidden');
             resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -770,6 +648,7 @@
                 `;
             } else {
                 playChimeSound(false);
+                const badgeTitle = data.status === "LOCKED" ? "PORTAL BELUM DIBUKA" : "DATA TIDAK DITEMUKAN";
 
                 container.innerHTML = `
                     <div class="glass-panel rounded-3xl p-6 sm:p-10 border-2 border-amber-500/50 shadow-[0_0_25px_rgba(245,158,11,0.25)] relative overflow-hidden">
@@ -777,7 +656,7 @@
                             <div class="space-y-1">
                                 <span class="inline-flex items-center space-x-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-400 text-xs font-bold uppercase tracking-wider">
                                     <i class="fa-solid fa-triangle-exclamation text-sm"></i>
-                                    <span>DATA TIDAK DITEMUKAN</span>
+                                    <span>${badgeTitle}</span>
                                 </span>
                             </div>
                         </div>
@@ -805,7 +684,8 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        window.onload = function() {
+        window.onload = async function() {
+            await syncServerClock();
             updateCountdownAndCheckView();
             setInterval(updateCountdownAndCheckView, 1000);
         };
