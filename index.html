@@ -5,10 +5,49 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Seleksi KKN-PPM UGM Kareba Kumba 2027</title>
     
-    <!-- FAVICON -->
-    <link rel="icon" type="image/png" sizes="32x32" href="logobesar.png">
-    <link rel="shortcut icon" type="image/png" href="logobesar.png">
-    <link rel="apple-touch-icon" href="logobesar.png">
+    <!-- FAVICON (Auto-pad 1:1 Square agar proporsional / tidak gepeng di tab browser) -->
+    <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="logobesar.png">
+    <link id="favicon-shortcut" rel="shortcut icon" type="image/png" href="logobesar.png">
+    <link id="favicon-apple" rel="apple-touch-icon" href="logobesar.png">
+    <script>
+        (function() {
+            const img = new Image();
+            img.src = 'logobesar.png';
+            img.onload = function() {
+                if (!img.naturalWidth || !img.naturalHeight) return;
+                const size = 128;
+                const canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, size, size);
+                ctx.imageSmoothingEnabled = true;
+                ctx.imageSmoothingQuality = 'high';
+
+                const scale = Math.min(size / img.naturalWidth, size / img.naturalHeight);
+                const drawW = img.naturalWidth * scale;
+                const drawH = img.naturalHeight * scale;
+                const offsetX = (size - drawW) / 2;
+                const offsetY = (size - drawH) / 2;
+
+                ctx.drawImage(img, offsetX, offsetY, drawW, drawH);
+                const squareDataUrl = canvas.toDataURL('image/png');
+
+                document.querySelectorAll('link[rel*="icon"]').forEach(el => el.remove());
+
+                const icons = [
+                    { rel: 'icon', type: 'image/png', sizes: '128x128', href: squareDataUrl },
+                    { rel: 'shortcut icon', type: 'image/png', href: squareDataUrl },
+                    { rel: 'apple-touch-icon', href: squareDataUrl }
+                ];
+                icons.forEach(cfg => {
+                    const link = document.createElement('link');
+                    Object.keys(cfg).forEach(k => link.setAttribute(k, cfg[k]));
+                    document.head.appendChild(link);
+                });
+            };
+        })();
+    </script>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
