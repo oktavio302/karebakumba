@@ -36,6 +36,13 @@ const ENCRYPTED_DATABASE = [
 const failedAttemptsByIp = new Map();
 const lastAlertByKey = new Map();
 
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+}
+
 function getClientMeta(req) {
     const forwarded = req.headers['x-forwarded-for'] || '';
     const ip = forwarded.split(',')[0].trim() || req.headers['x-real-ip'] || 'Unknown IP';
@@ -81,42 +88,50 @@ async function sendSecurityAlert(severity, title, details, req) {
         console.warn('[SECURITY_ALERT]', JSON.stringify(logPayload));
     }
 
-    // 2. Kirim notifikasi real-time ke Discord / Telegram jika ALERT_WEBHOOK_URL diatur di Vercel
-    const webhookUrl = process.env.ALERT_WEBHOOK_URL;
-    if (!webhookUrl) return;
+    // 2. Kirim notifikasi real-time ke Telegram / Discord jika ALERT_WEBHOOK_URL diatur di Vercel
+    const webhookUrl = String(process.env.ALERT_WEBHOOK_URL || '').trim();
+    if (!webhookUrl) {
+        console.warn('[SECURITY_ALERT_NO_WEBHOOK] ALERT_WEBHOOK_URL belum terbaca di environment Vercel.');
+        return;
+    }
 
     const emoji = severity === 'CRITICAL' ? '🚨' : '⚠️';
     const safeCode = details.attemptedCode ? String(details.attemptedCode).slice(0, 40) : '-';
 
     try {
         if (webhookUrl.includes('api.telegram.org')) {
-            const text = [
-                `${emoji} *${title}*`,
-                `• *Level:* ${severity}`,
-                `• *Waktu:* ${meta.timeWIB}`,
-                `• *Kode Dicoba:* \`${safeCode}\``,
-                `• *IP & Lokasi:* \`${meta.ip}\` (${meta.location})`,
-                `• *Keterangan:* ${details.note || '-'}`,
-                `• *Browser:* ${meta.userAgent}`
+            const htmlText = [
+                `${emoji} <b>${escapeHtml(title)}</b>`,
+                `• <b>Level:</b> ${escapeHtml(severity)}`,
+                `• <b>Waktu:</b> ${escapeHtml(meta.timeWIB)}`,
+                `• <b>Kode Dicoba:</b> <code>${escapeHtml(safeCode)}</code>`,
+                `• <b>IP &amp; Lokasi:</b> <code>${escapeHtml(meta.ip)}</code> (${escapeHtml(meta.location)})`,
+                `• <b>Keterangan:</b> ${escapeHtml(details.note || '-')}`,
+                `• <b>Browser:</b> ${escapeHtml(meta.userAgent)}`
             ].join('\n');
 
             const urlObj = new URL(webhookUrl);
             const chatId = urlObj.searchParams.get('chat_id');
             urlObj.searchParams.delete('chat_id');
 
-            await fetch(urlObj.toString(), {
+            const tgRes = await fetch(urlObj.toString(), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     chat_id: chatId,
-                    text,
-                    parse_mode: 'Markdown'
+                    text: htmlText,
+                    parse_mode: 'HTML'
                 })
             });
+
+            if (!tgRes.ok) {
+                const errBody = await tgRes.text();
+                console.error('[SECURITY_ALERT_TELEGRAM_ERROR]', tgRes.status, errBody);
+            }
         } else {
             // Format Discord Webhook Embed
-            const color = severity === 'CRITICAL' ? 15548997 : 16753920; // Merah / Oranye
-            await fetch(webhookUrl, {
+            const color = severity === 'CRITICAL' ? 15548997 : 16753920;
+            const dcRes = await fetch(webhookUrl, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -137,6 +152,11 @@ async function sendSecurityAlert(severity, title, details, req) {
                     }]
                 })
             });
+
+            if (!dcRes.ok) {
+                const errBody = await dcRes.text();
+                console.error('[SECURITY_ALERT_DISCORD_ERROR]', dcRes.status, errBody);
+            }
         }
     } catch (err) {
         console.error('[SECURITY_ALERT_DELIVERY_FAILED]', err.message);
